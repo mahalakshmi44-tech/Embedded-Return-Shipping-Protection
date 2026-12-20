@@ -11,7 +11,21 @@ import LoginPage from './pages/LoginPage';
 import RegisterPage from './pages/RegisterPage';
 import AdminLoginPage from './pages/AdminLoginPage';
 import CartPage from './pages/CartPage';
-import MilestonePendingPage from './pages/MilestonePendingPage';
+import CheckoutPage from './pages/CheckoutPage';
+import OrderConfirmationPage from './pages/OrderConfirmationPage';
+import MyOrdersPage from './pages/MyOrdersPage';
+import OrderDetailPage from './pages/OrderDetailPage';
+import SubmitClaimPage from './pages/SubmitClaimPage';
+import MyClaimsPage from './pages/MyClaimsPage';
+import ClaimDetailPage from './pages/ClaimDetailPage';
+import AdminDashboardPage from './pages/admin/AdminDashboardPage';
+import AdminProductsPage from './pages/admin/AdminProductsPage';
+import AdminOrdersPage from './pages/admin/AdminOrdersPage';
+import AdminOrderDetailPage from './pages/admin/AdminOrderDetailPage';
+import AdminProtectionsPage from './pages/admin/AdminProtectionsPage';
+import AdminClaimsPage from './pages/admin/AdminClaimsPage';
+import AdminClaimDetailPage from './pages/admin/AdminClaimDetailPage';
+import AdminConfigPage from './pages/admin/AdminConfigPage';
 
 export default function App() {
   return (
@@ -30,14 +44,12 @@ export default function App() {
                 <Route path="/admin/login" element={<AdminLoginPage />} />
                 <Route path="/cart" element={<CartPage />} />
 
+                {/* Customer Protected Routes */}
                 <Route
                   path="/checkout"
                   element={
                     <ProtectedRoute requiredRole="CUSTOMER">
-                      <MilestonePendingPage
-                        title="Checkout"
-                        description="Checkout and optional shipping protection selection are currently being configured for this storefront."
-                      />
+                      <CheckoutPage />
                     </ProtectedRoute>
                   }
                 />
@@ -45,10 +57,31 @@ export default function App() {
                   path="/orders"
                   element={
                     <ProtectedRoute requiredRole="CUSTOMER">
-                      <MilestonePendingPage
-                        title="My Orders"
-                        description="You haven't placed any orders yet. Once you complete a purchase, your order history and protection details will appear here."
-                      />
+                      <MyOrdersPage />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="/orders/:id"
+                  element={
+                    <ProtectedRoute requiredRole="CUSTOMER">
+                      <OrderDetailPage />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="/orders/:id/confirmation"
+                  element={
+                    <ProtectedRoute requiredRole="CUSTOMER">
+                      <OrderConfirmationPage />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="/orders/:orderId/claim"
+                  element={
+                    <ProtectedRoute requiredRole="CUSTOMER">
+                      <SubmitClaimPage />
                     </ProtectedRoute>
                   }
                 />
@@ -56,22 +89,89 @@ export default function App() {
                   path="/claims"
                   element={
                     <ProtectedRoute requiredRole="CUSTOMER">
-                      <MilestonePendingPage
-                        title="My Claims"
-                        description="No delivery protection claims found. Eligible protected orders can submit claims and track review updates here."
-                      />
+                      <MyClaimsPage />
                     </ProtectedRoute>
                   }
                 />
                 <Route
+                  path="/claims/new"
+                  element={
+                    <ProtectedRoute requiredRole="CUSTOMER">
+                      <SubmitClaimPage />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="/claims/:id"
+                  element={
+                    <ProtectedRoute requiredRole="CUSTOMER">
+                      <ClaimDetailPage />
+                    </ProtectedRoute>
+                  }
+                />
+
+                {/* Admin Workspace Routes */}
+                <Route
                   path="/admin/dashboard"
                   element={
                     <ProtectedRoute requiredRole="ADMIN">
-                      <MilestonePendingPage
-                        title="Administrator Dashboard"
-                        description="Operational summary for catalogue products, customer orders, protection coverage, and claim reviews."
-                        isAdminSummary
-                      />
+                      <AdminDashboardPage />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="/admin/products"
+                  element={
+                    <ProtectedRoute requiredRole="ADMIN">
+                      <AdminProductsPage />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="/admin/orders"
+                  element={
+                    <ProtectedRoute requiredRole="ADMIN">
+                      <AdminOrdersPage />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="/admin/orders/:id"
+                  element={
+                    <ProtectedRoute requiredRole="ADMIN">
+                      <AdminOrderDetailPage />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="/admin/protections"
+                  element={
+                    <ProtectedRoute requiredRole="ADMIN">
+                      <AdminProtectionsPage />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="/admin/claims"
+                  element={
+                    <ProtectedRoute requiredRole="ADMIN">
+                      <AdminClaimsPage />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="/admin/claims/:id"
+                  element={
+                    <ProtectedRoute requiredRole="ADMIN">
+                      <AdminClaimDetailPage />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="/admin/configuration"
+                  element={
+                    <ProtectedRoute requiredRole="ADMIN">
+                      <AdminConfigPage />
                     </ProtectedRoute>
                   }
                 />

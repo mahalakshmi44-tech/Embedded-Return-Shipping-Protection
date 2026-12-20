@@ -93,3 +93,34 @@ CREATE TABLE IF NOT EXISTS claims (
 CREATE INDEX idx_claims_status ON claims (claim_status);
 CREATE INDEX idx_claims_submitted_date ON claims (submitted_date);
 CREATE INDEX idx_claims_protection_id ON claims (protection_id);
+
+CREATE TABLE IF NOT EXISTS claim_status_history (
+    history_id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    claim_id BIGINT NOT NULL,
+    old_status VARCHAR(30),
+    new_status VARCHAR(30) NOT NULL,
+    changed_by BIGINT NULL,
+    changed_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    remarks TEXT,
+    CONSTRAINT fk_history_claim FOREIGN KEY (claim_id) REFERENCES claims (claim_id) ON DELETE CASCADE,
+    CONSTRAINT fk_history_user FOREIGN KEY (changed_by) REFERENCES users (user_id)
+);
+
+CREATE INDEX idx_claim_history_claim_id ON claim_status_history (claim_id);
+
+CREATE TABLE IF NOT EXISTS protection_config (
+    config_id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    plan_name VARCHAR(60) NOT NULL,
+    pricing_model VARCHAR(20) NOT NULL,
+    percentage_rate DECIMAL(6, 2) NOT NULL,
+    fixed_fee DECIMAL(12, 2) NOT NULL,
+    tier_low_threshold DECIMAL(12, 2) NOT NULL,
+    tier_low_fee DECIMAL(12, 2) NOT NULL,
+    tier_high_fee DECIMAL(12, 2) NOT NULL,
+    claim_window_days INT NOT NULL,
+    require_reject_remarks BOOLEAN NOT NULL DEFAULT TRUE,
+    updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    updated_by BIGINT NULL,
+    CONSTRAINT fk_config_updated_by FOREIGN KEY (updated_by) REFERENCES users (user_id),
+    CONSTRAINT chk_config_model CHECK (pricing_model IN ('PERCENTAGE', 'FIXED', 'TIERED'))
+);

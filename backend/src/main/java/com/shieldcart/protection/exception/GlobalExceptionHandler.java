@@ -11,6 +11,7 @@ import org.springframework.validation.FieldError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.multipart.MaxUploadSizeExceededException;
 
 /**
  * Centralized REST exception handler providing predictable error payloads (PRD Page 50 & 57).
@@ -25,6 +26,16 @@ public class GlobalExceptionHandler {
             fieldErrors.putIfAbsent(error.getField(), error.getDefaultMessage());
         }
         return buildError(HttpStatus.BAD_REQUEST, "VALIDATION_ERROR", "Validation failed for one or more fields.", fieldErrors);
+    }
+
+    @ExceptionHandler(MaxUploadSizeExceededException.class)
+    public ResponseEntity<Map<String, Object>> handlePayloadTooLarge(MaxUploadSizeExceededException ex) {
+        return buildError(HttpStatus.valueOf(413), "PAYLOAD_TOO_LARGE", "Evidence file exceeds the 5 MB upload limit.", null);
+    }
+
+    @ExceptionHandler(PayloadTooLargeException.class)
+    public ResponseEntity<Map<String, Object>> handleCustomPayloadTooLarge(PayloadTooLargeException ex) {
+        return buildError(HttpStatus.valueOf(413), "PAYLOAD_TOO_LARGE", ex.getMessage(), null);
     }
 
     @ExceptionHandler(ConflictException.class)
