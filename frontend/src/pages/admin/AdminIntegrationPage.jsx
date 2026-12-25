@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react';
-import { Code2, ShieldCheck, Copy, Check, Plug } from 'lucide-react';
-import { apiRequest } from '../services/apiClient';
-import { formatCurrency } from '../utils/formatters';
+import { ShieldCheck, Copy, Check, Code2 } from 'lucide-react';
+import AdminLayout from '../../components/admin/AdminLayout';
+import { apiRequest } from '../../services/apiClient';
+import { formatCurrency } from '../../utils/formatters';
 
-export default function MerchantEmbedPage() {
+export default function AdminIntegrationPage() {
   const [config, setConfig] = useState(null);
   const [sampleSubtotal, setSampleSubtotal] = useState('2499');
   const [widgetChecked, setWidgetChecked] = useState(false);
@@ -27,7 +28,9 @@ export default function MerchantEmbedPage() {
     return Math.round(numericSubtotal * (Number(config.percentageRate) / 100) * 100) / 100;
   })();
 
-  const embedSnippet = `<div id="shieldcart-widget" data-subtotal="${numericSubtotal}" data-api="https://shieldcart-backend.onrender.com"></div>\n<script src="https://embedded-return-shipping-protection-delta.vercel.app/shieldcart-widget.js"></script>`;
+  const storeOrigin = typeof window !== 'undefined' ? window.location.origin : 'https://your-store-domain.com';
+  const apiBase = import.meta.env.VITE_API_BASE_URL || 'https://api.your-store-domain.com';
+  const embedSnippet = `<div id="shieldcart-widget" data-subtotal="${numericSubtotal}" data-api="${apiBase}"></div>\n<script src="${storeOrigin}/shieldcart-widget.js"></script>`;
 
   const handleCopy = () => {
     navigator.clipboard?.writeText(embedSnippet);
@@ -36,27 +39,21 @@ export default function MerchantEmbedPage() {
   };
 
   return (
-    <div style={{ display: 'grid', gap: '1.5rem' }}>
-      <div>
-        <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.45rem', color: 'var(--teal, var(--accent))', fontWeight: 700, fontSize: '0.88rem', marginBottom: '0.35rem' }}>
-          <Plug size={16} />
-          <span>MERCHANT INTEGRATION</span>
+    <AdminLayout>
+      <div className="admin-page-header">
+        <div>
+          <h1>Storefront Integration</h1>
+          <p>Preview and embed the checkout protection widget into external merchant checkout pages.</p>
         </div>
-        <h1 style={{ margin: '0 0 0.35rem', fontSize: '1.75rem' }}>Embed ShieldCart Into Any Existing Storefront</h1>
-        <p style={{ margin: 0, color: 'var(--text-muted)', maxWidth: 760 }}>
-          ShieldCart is built to integrate into existing Shopify, WooCommerce, or custom D2C checkouts via a drop-in
-          checkout widget and REST APIs—the storefront in this app also demonstrates the complete customer and admin workflow end to end.
-        </p>
       </div>
 
       <div className="cart-layout" style={{ gridTemplateColumns: '1fr 1fr' }}>
-        {/* Live Interactive Widget Preview */}
         <div className="card card-body">
-          <h2 style={{ margin: '0 0 0.85rem', fontSize: '1.15rem' }}>Live Checkout Widget Preview</h2>
+          <h2 style={{ margin: '0 0 0.85rem', fontSize: '1.12rem' }}>Widget Preview</h2>
 
           <div className="form-group">
             <label htmlFor="embed-subtotal" className="form-label">
-              Simulate Merchant Cart Subtotal (₹)
+              Test Cart Subtotal (₹)
             </label>
             <input
               id="embed-subtotal"
@@ -100,7 +97,7 @@ export default function MerchantEmbedPage() {
           </div>
 
           <div className="summary-row">
-            <span style={{ color: 'var(--text-muted)' }}>Merchant Subtotal</span>
+            <span style={{ color: 'var(--text-muted)' }}>Cart Subtotal</span>
             <strong>{formatCurrency(numericSubtotal)}</strong>
           </div>
           <div className="summary-row">
@@ -108,19 +105,18 @@ export default function MerchantEmbedPage() {
             <strong>{formatCurrency(widgetChecked ? computedFee : 0)}</strong>
           </div>
           <div className="summary-row summary-total" style={{ marginBottom: 0 }}>
-            <span>Checkout Total</span>
+            <span>Estimated Total</span>
             <span style={{ color: 'var(--primary)' }}>
               {formatCurrency(numericSubtotal + (widgetChecked ? computedFee : 0))}
             </span>
           </div>
         </div>
 
-        {/* Drop-in Code & REST API */}
         <div className="card card-body">
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.75rem' }}>
-            <h2 style={{ margin: 0, fontSize: '1.15rem', display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
-              <Code2 size={19} />
-              <span>1-Line Storefront Snippet</span>
+            <h2 style={{ margin: 0, fontSize: '1.12rem', display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
+              <Code2 size={18} />
+              <span>Checkout Embed Script</span>
             </h2>
             <button type="button" className="btn btn-secondary btn-sm" onClick={handleCopy}>
               {copied ? <Check size={14} /> : <Copy size={14} />}
@@ -142,15 +138,12 @@ export default function MerchantEmbedPage() {
             {embedSnippet}
           </pre>
 
-          <h3 style={{ margin: '0 0 0.5rem', fontSize: '1rem' }}>REST Integration Flow</h3>
-          <ul style={{ margin: 0, paddingLeft: '1.2rem', fontSize: '0.88rem', color: 'var(--text-muted)', display: 'grid', gap: '0.35rem' }}>
-            <li><code>GET /api/embed/widget-config</code> — Fetches active plan name, fee rules, and covered reasons.</li>
-            <li><code>POST /api/protection/quote</code> — Computes authoritative checkout fee from server rules.</li>
-            <li><code>POST /api/orders</code> — Persists order + protection fee snapshot when checkout completes.</li>
-            <li><code>POST /api/claims</code> — Handles Lost, Stolen, Damaged, or Return Shipping claims + evidence.</li>
-          </ul>
+          <p style={{ margin: 0, fontSize: '0.88rem', color: 'var(--text-muted)' }}>
+            Paste this container and script into your external checkout page to display live protection pricing based
+            on your active Protection Config rules.
+          </p>
         </div>
       </div>
-    </div>
+    </AdminLayout>
   );
 }

@@ -28,9 +28,6 @@ export default function Navbar() {
           <NavLink to="/products" className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>
             Products
           </NavLink>
-          <NavLink to="/embed" className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>
-            Merchant Embed
-          </NavLink>
 
           {!isAdmin && (
             <NavLink to="/cart" className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>

@@ -32,11 +32,11 @@ export default function HomePage() {
         </p>
         <div className="hero-actions">
           <Link to="/products" className="btn btn-accent">
-            <span>Browse Storefront</span>
+            <span>Shop Products</span>
             <ArrowRight size={17} />
           </Link>
-          <Link to="/embed" className="btn btn-secondary">
-            <span>Merchant Embed Guide</span>
+          <Link to="/register" className="btn btn-secondary">
+            <span>Create Account</span>
           </Link>
         </div>
       </section>

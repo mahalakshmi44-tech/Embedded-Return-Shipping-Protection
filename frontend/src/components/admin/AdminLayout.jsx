@@ -6,6 +6,7 @@ import {
   ShieldCheck,
   FileWarning,
   Sliders,
+  Plug,
 } from 'lucide-react';
 
 const NAV_ITEMS = [
@@ -15,6 +16,7 @@ const NAV_ITEMS = [
   { to: '/admin/protections', label: 'Protection Records', icon: ShieldCheck },
   { to: '/admin/products', label: 'Products', icon: Package },
   { to: '/admin/configuration', label: 'Protection Config', icon: Sliders },
+  { to: '/admin/integration', label: 'Store Integration', icon: Plug },
 ];
 
 export default function AdminLayout({ children }) {

@@ -11,7 +11,6 @@ import LoginPage from './pages/LoginPage';
 import RegisterPage from './pages/RegisterPage';
 import AdminLoginPage from './pages/AdminLoginPage';
 import CartPage from './pages/CartPage';
-import MerchantEmbedPage from './pages/MerchantEmbedPage';
 import CheckoutPage from './pages/CheckoutPage';
 import OrderConfirmationPage from './pages/OrderConfirmationPage';
 import MyOrdersPage from './pages/MyOrdersPage';
@@ -27,6 +26,7 @@ import AdminProtectionsPage from './pages/admin/AdminProtectionsPage';
 import AdminClaimsPage from './pages/admin/AdminClaimsPage';
 import AdminClaimDetailPage from './pages/admin/AdminClaimDetailPage';
 import AdminConfigPage from './pages/admin/AdminConfigPage';
+import AdminIntegrationPage from './pages/admin/AdminIntegrationPage';
 
 export default function App() {
   return (
@@ -44,7 +44,6 @@ export default function App() {
                 <Route path="/register" element={<RegisterPage />} />
                 <Route path="/admin/login" element={<AdminLoginPage />} />
                 <Route path="/cart" element={<CartPage />} />
-                <Route path="/embed" element={<MerchantEmbedPage />} />
 
                 {/* Customer Protected Routes */}
                 <Route
@@ -174,6 +173,14 @@ export default function App() {
                   element={
                     <ProtectedRoute requiredRole="ADMIN">
                       <AdminConfigPage />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="/admin/integration"
+                  element={
+                    <ProtectedRoute requiredRole="ADMIN">
+                      <AdminIntegrationPage />
                     </ProtectedRoute>
                   }
                 />

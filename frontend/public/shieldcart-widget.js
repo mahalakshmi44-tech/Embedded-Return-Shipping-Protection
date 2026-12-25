@@ -1,8 +1,8 @@
 /**
- * ShieldCart Embeddable Checkout Widget (Drop-in script for existing merchant checkouts).
+ * ShieldCart Embeddable Checkout Widget
  * Usage:
- *   <div id="shieldcart-widget" data-subtotal="2499" data-api="https://shieldcart-backend.onrender.com"></div>
- *   <script src="https://embedded-return-shipping-protection-delta.vercel.app/shieldcart-widget.js"></script>
+ *   <div id="shieldcart-widget" data-subtotal="2499" data-api="https://your-api-domain.com"></div>
+ *   <script src="/shieldcart-widget.js"></script>
  */
 (function () {
   function formatINR(amount) {
@@ -19,7 +19,7 @@
   }
 
   async function mountWidget(el) {
-    const apiBase = el.getAttribute('data-api') || 'https://shieldcart-backend.onrender.com';
+    const apiBase = el.getAttribute('data-api') || '';
     const subtotal = Number(el.getAttribute('data-subtotal') || 0);
     let config = {
       planName: 'Return & Shipping Protection',
@@ -29,11 +29,13 @@
       coveredReasons: ['LOST', 'STOLEN', 'DAMAGED', 'RETURN_SHIPPING'],
     };
 
-    try {
-      const res = await fetch(apiBase + '/api/embed/widget-config');
-      if (res.ok) config = await res.json();
-    } catch {
-      // Fallback to default display config when offline
+    if (apiBase) {
+      try {
+        const res = await fetch(apiBase + '/api/embed/widget-config');
+        if (res.ok) config = await res.json();
+      } catch {
+        // Fallback to default display config when offline
+      }
     }
 
     const fee = computeFee(subtotal, config);
