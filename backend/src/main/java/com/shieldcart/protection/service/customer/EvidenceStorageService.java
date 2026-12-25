@@ -13,7 +13,7 @@ import org.springframework.web.multipart.MultipartFile;
 
 /**
  * Controlled claim evidence file storage service (PRD Page 65).
- * Validates actual file magic bytes, enforces size limits, and uses server-generated filenames.
+ * Validates actual file magic bytes (JPEG, PNG, PDF), enforces size limits, and uses server-generated filenames.
  */
 @Service
 public class EvidenceStorageService {
@@ -48,9 +48,9 @@ public class EvidenceStorageService {
             throw new PayloadTooLargeException("Evidence file exceeds the 5 MB limit.");
         }
 
-        String detectedExtension = detectImageExtension(bytes, file.getOriginalFilename());
+        String detectedExtension = detectAllowedExtension(bytes, file.getOriginalFilename());
         if (detectedExtension == null) {
-            throw new IllegalArgumentException("Only valid JPEG or PNG images are accepted as claim evidence.");
+            throw new IllegalArgumentException("Only valid JPEG, PNG, or PDF files are accepted as claim evidence.");
         }
 
         String safeFileName = UUID.randomUUID() + "." + detectedExtension;
@@ -77,15 +77,22 @@ public class EvidenceStorageService {
         }
         try {
             byte[] bytes = Files.readAllBytes(resolved);
-            String mediaType = storedFileName.endsWith(".png") ? "image/png" : "image/jpeg";
+            String mediaType;
+            if (storedFileName.endsWith(".png")) {
+                mediaType = "image/png";
+            } else if (storedFileName.endsWith(".pdf")) {
+                mediaType = "application/pdf";
+            } else {
+                mediaType = "image/jpeg";
+            }
             return new EvidenceResource(storedFileName, mediaType, bytes);
         } catch (IOException ex) {
             throw new IllegalStateException("Failed to read claim evidence file.", ex);
         }
     }
 
-    private String detectImageExtension(byte[] bytes, String originalFilename) {
-        if (bytes.length < 8) {
+    private String detectAllowedExtension(byte[] bytes, String originalFilename) {
+        if (bytes.length < 5) {
             return null;
         }
         String lowerName = originalFilename == null ? "" : originalFilename.toLowerCase();
@@ -97,7 +104,8 @@ public class EvidenceStorageService {
             return "jpg";
         }
 
-        boolean isPngMagic = (bytes[0] & 0xFF) == 0x89
+        boolean isPngMagic = bytes.length >= 8
+            && (bytes[0] & 0xFF) == 0x89
             && bytes[1] == 0x50
             && bytes[2] == 0x4E
             && bytes[3] == 0x47
@@ -107,6 +115,16 @@ public class EvidenceStorageService {
             && bytes[7] == 0x0A;
         if (isPngMagic && (lowerName.endsWith(".png") || lowerName.isEmpty())) {
             return "png";
+        }
+
+        // PDF magic header: %PDF-
+        boolean isPdfMagic = bytes[0] == 0x25
+            && bytes[1] == 0x50
+            && bytes[2] == 0x44
+            && bytes[3] == 0x46
+            && bytes[4] == 0x2D;
+        if (isPdfMagic && (lowerName.endsWith(".pdf") || lowerName.isEmpty())) {
+            return "pdf";
         }
 
         return null;

@@ -6,12 +6,21 @@ import { LoadingState, ErrorState, EmptyState } from '../components/StateViews';
 import { formatCurrency, formatDateTime } from '../utils/formatters';
 
 const REASON_PROMPTS = {
-  LOST: 'Describe the expected delivery date and why the package is considered lost in transit.',
-  STOLEN: 'Describe when and where the package was believed stolen after delivery.',
+  LOST: 'Describe the expected delivery date, courier tracking status, and why the package is considered lost.',
+  STOLEN: 'Describe when and where the package was marked delivered and why it is believed stolen.',
   DAMAGED: 'Describe the visible damage to the product or packaging and when it was noticed.',
+  RETURN_SHIPPING: 'Describe the return reason, return pickup/drop-off status, and return-shipping charge details.',
+};
+
+const EVIDENCE_GUIDANCE = {
+  LOST: 'No physical item to photograph? Upload a courier tracking / non-delivery screenshot (JPEG/PNG) or carrier inquiry PDF (optional).',
+  STOLEN: 'Upload a delivery confirmation screenshot, CCTV/doorbell still (JPEG/PNG), or incident/police report PDF (optional).',
+  DAMAGED: 'Upload clear photos of the damaged item and outer packaging (JPEG/PNG) or PDF invoice/report.',
+  RETURN_SHIPPING: 'Upload a return shipping label, pickup receipt screenshot (JPEG/PNG), or return invoice PDF.',
 };
 
 const MAX_FILE_BYTES = 5 * 1024 * 1024;
+const ALLOWED_REASONS = ['LOST', 'STOLEN', 'DAMAGED', 'RETURN_SHIPPING'];
 
 export default function SubmitClaimPage() {
   const { orderId: routeOrderId } = useParams();
@@ -54,7 +63,7 @@ export default function SubmitClaimPage() {
     if (!selectedOrderId) {
       errors.orderId = 'Please select an eligible protected order.';
     }
-    if (!['LOST', 'STOLEN', 'DAMAGED'].includes(reason)) {
+    if (!ALLOWED_REASONS.includes(reason)) {
       errors.reason = 'Please select a valid claim reason.';
     }
     const trimmedDesc = description.trim();
@@ -64,9 +73,9 @@ export default function SubmitClaimPage() {
       errors.description = 'Description must not exceed 2000 characters.';
     }
     if (evidenceFile) {
-      const validTypes = ['image/jpeg', 'image/png'];
+      const validTypes = ['image/jpeg', 'image/png', 'application/pdf'];
       if (!validTypes.includes(evidenceFile.type)) {
-        errors.evidence = 'Only JPEG and PNG image files are accepted.';
+        errors.evidence = 'Only JPEG, PNG, or PDF files are accepted.';
       } else if (evidenceFile.size > MAX_FILE_BYTES) {
         errors.evidence = 'Evidence file must be 5 MB or smaller.';
       }
@@ -151,7 +160,7 @@ export default function SubmitClaimPage() {
       <div className="card card-body">
         <h1 style={{ margin: '0 0 0.35rem', fontSize: '1.6rem' }}>Submit a Protection Claim</h1>
         <p style={{ margin: '0 0 1.25rem', color: 'var(--text-muted)' }}>
-          Report a lost, stolen, or damaged package for one of your protected orders.
+          Report a lost, stolen, damaged parcel or return-shipping claim for one of your protected orders.
         </p>
 
         {submitError && (
@@ -190,7 +199,7 @@ export default function SubmitClaimPage() {
           )}
 
           <div className="form-group">
-            <label htmlFor="claim-reason" className="form-label">Issue Reason *</label>
+            <label htmlFor="claim-reason" className="form-label">Claim Reason *</label>
             <select
               id="claim-reason"
               className={`form-input ${fieldErrors.reason ? 'invalid' : ''}`}
@@ -200,6 +209,7 @@ export default function SubmitClaimPage() {
               <option value="DAMAGED">DAMAGED — Item arrived damaged</option>
               <option value="LOST">LOST — Package lost in transit</option>
               <option value="STOLEN">STOLEN — Package stolen after delivery</option>
+              <option value="RETURN_SHIPPING">RETURN_SHIPPING — Return shipping fee / reverse transit coverage</option>
             </select>
             {fieldErrors.reason && <div className="field-error">{fieldErrors.reason}</div>}
           </div>
@@ -219,13 +229,16 @@ export default function SubmitClaimPage() {
 
           <div className="form-group">
             <label htmlFor="claim-evidence" className="form-label">
-              Supporting Image Evidence (Optional — JPEG or PNG, max 5 MB)
+              Supporting Evidence (Optional — JPEG, PNG, or PDF, max 5 MB)
             </label>
+            <p style={{ margin: '0 0 0.5rem', fontSize: '0.84rem', color: 'var(--text-muted)' }}>
+              {EVIDENCE_GUIDANCE[reason]}
+            </p>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap' }}>
               <input
                 id="claim-evidence"
                 type="file"
-                accept="image/jpeg,image/png,.jpg,.jpeg,.png"
+                accept="image/jpeg,image/png,application/pdf,.jpg,.jpeg,.png,.pdf"
                 onChange={(e) => setEvidenceFile(e.target.files?.[0] || null)}
               />
               {evidenceFile && (

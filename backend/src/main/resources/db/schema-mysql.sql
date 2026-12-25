@@ -86,7 +86,7 @@ CREATE TABLE IF NOT EXISTS claims (
     CONSTRAINT fk_claims_protection FOREIGN KEY (protection_id) REFERENCES protection (protection_id),
     CONSTRAINT fk_claims_user FOREIGN KEY (user_id) REFERENCES users (user_id),
     CONSTRAINT fk_claims_reviewer FOREIGN KEY (reviewed_by) REFERENCES users (user_id),
-    CONSTRAINT chk_claims_reason CHECK (claim_reason IN ('LOST', 'STOLEN', 'DAMAGED')),
+    CONSTRAINT chk_claims_reason CHECK (claim_reason IN ('LOST', 'STOLEN', 'DAMAGED', 'RETURN_SHIPPING')),
     CONSTRAINT chk_claims_status CHECK (claim_status IN ('PENDING', 'APPROVED', 'REJECTED'))
 );
 

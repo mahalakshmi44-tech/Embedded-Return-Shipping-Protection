@@ -19,7 +19,7 @@ public class ProtectionConfig {
     private Long configId;
 
     @Column(name = "plan_name", nullable = false, length = 60)
-    private String planName = "Standard Shipping Protection";
+    private String planName = "Return & Shipping Protection";
 
     @Enumerated(EnumType.STRING)
     @Column(name = "pricing_model", nullable = false, length = 20)
@@ -29,16 +29,16 @@ public class ProtectionConfig {
     private BigDecimal percentageRate = new BigDecimal("5.00");
 
     @Column(name = "fixed_fee", nullable = false, precision = 12, scale = 2)
-    private BigDecimal fixedFee = new BigDecimal("4.99");
+    private BigDecimal fixedFee = new BigDecimal("49.00");
 
     @Column(name = "tier_low_threshold", nullable = false, precision = 12, scale = 2)
-    private BigDecimal tierLowThreshold = new BigDecimal("100.00");
+    private BigDecimal tierLowThreshold = new BigDecimal("2000.00");
 
     @Column(name = "tier_low_fee", nullable = false, precision = 12, scale = 2)
-    private BigDecimal tierLowFee = new BigDecimal("3.99");
+    private BigDecimal tierLowFee = new BigDecimal("39.00");
 
     @Column(name = "tier_high_fee", nullable = false, precision = 12, scale = 2)
-    private BigDecimal tierHighFee = new BigDecimal("8.99");
+    private BigDecimal tierHighFee = new BigDecimal("99.00");
 
     @Column(name = "claim_window_days", nullable = false)
     private Integer claimWindowDays = 30;

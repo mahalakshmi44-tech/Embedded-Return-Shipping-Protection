@@ -54,7 +54,7 @@ public class ProtectionQuoteService {
             subtotal.setScale(2, RoundingMode.HALF_UP),
             fee,
             totalEstimate,
-            "USD",
+            "INR",
             config.getClaimWindowDays()
         );
     }

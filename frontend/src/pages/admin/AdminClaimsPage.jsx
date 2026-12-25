@@ -102,6 +102,7 @@ export default function AdminClaimsPage() {
           <option value="LOST">LOST</option>
           <option value="STOLEN">STOLEN</option>
           <option value="DAMAGED">DAMAGED</option>
+          <option value="RETURN_SHIPPING">RETURN_SHIPPING</option>
         </select>
         <input
           type="date"

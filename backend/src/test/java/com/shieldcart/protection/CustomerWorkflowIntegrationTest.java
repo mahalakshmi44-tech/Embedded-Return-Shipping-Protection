@@ -32,6 +32,7 @@ import org.springframework.web.context.WebApplicationContext;
 class CustomerWorkflowIntegrationTest {
 
     private static final JsonParser JSON_PARSER = JsonParserFactory.getJsonParser();
+    private static final byte[] VALID_PDF_BYTES = "%PDF-1.4\n1 0 obj\n<<>>\nendobj\n".getBytes(StandardCharsets.US_ASCII);
     private static final byte[] VALID_PNG_BYTES = new byte[] {
         (byte) 0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A,
         0x00, 0x00, 0x00, 0x0D, 0x49, 0x48, 0x44, 0x52
@@ -200,6 +201,37 @@ class CustomerWorkflowIntegrationTest {
             .andExpect(status().isOk())
             .andExpect(jsonPath("$.claimStatus").value("APPROVED"))
             .andExpect(jsonPath("$.adminRemarks").value("Photo evidence verified; claim approved."));
+    }
+
+    @Test
+    void returnShippingClaimWithPdfEvidenceAndEmbedWidgetConfigWork() throws Exception {
+        mockMvc.perform(get("/api/embed/widget-config"))
+            .andExpect(status().isOk())
+            .andExpect(jsonPath("$.currency").value("INR"))
+            .andExpect(jsonPath("$.defaultOptIn").value(false))
+            .andExpect(jsonPath("$.coveredReasons", hasItem("RETURN_SHIPPING")));
+
+        Long protectedOrderId = createOrder(customer1Token, true);
+        MockMultipartFile validPdf = new MockMultipartFile(
+            "evidence", "return-label.pdf", "application/pdf", VALID_PDF_BYTES
+        );
+
+        MvcResult result = mockMvc.perform(multipart("/api/claims")
+                .file(validPdf)
+                .param("orderId", String.valueOf(protectedOrderId))
+                .param("reason", "RETURN_SHIPPING")
+                .param("description", "Requesting return-shipping fee coverage for damaged-in-fit exchange return.")
+                .header("Authorization", "Bearer " + customer1Token))
+            .andExpect(status().isCreated())
+            .andExpect(jsonPath("$.claimReason").value("RETURN_SHIPPING"))
+            .andExpect(jsonPath("$.hasEvidence").value(true))
+            .andReturn();
+
+        Long claimId = ((Number) JSON_PARSER.parseMap(result.getResponse().getContentAsString()).get("claimId")).longValue();
+        mockMvc.perform(get("/api/claims/" + claimId + "/evidence")
+                .header("Authorization", "Bearer " + customer1Token))
+            .andExpect(status().isOk())
+            .andExpect(content().contentType("application/pdf"));
     }
 
     private Long createOrder(String token, boolean protectionSelected) throws Exception {

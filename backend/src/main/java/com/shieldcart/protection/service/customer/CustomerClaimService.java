@@ -151,12 +151,14 @@ public class CustomerClaimService {
 
     private ClaimReason parseReason(String reasonRaw) {
         if (reasonRaw == null || reasonRaw.isBlank()) {
-            throw new IllegalArgumentException("Claim reason is required (LOST, STOLEN, or DAMAGED).");
+            throw new IllegalArgumentException("Claim reason is required (LOST, STOLEN, DAMAGED, or RETURN_SHIPPING).");
         }
         try {
             return ClaimReason.valueOf(reasonRaw.trim().toUpperCase());
         } catch (IllegalArgumentException ex) {
-            throw new IllegalArgumentException("Unsupported claim reason. Allowed values: LOST, STOLEN, DAMAGED.");
+            throw new IllegalArgumentException(
+                "Unsupported claim reason. Allowed values: LOST, STOLEN, DAMAGED, RETURN_SHIPPING."
+            );
         }
     }
 

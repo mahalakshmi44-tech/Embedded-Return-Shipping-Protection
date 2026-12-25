@@ -165,13 +165,15 @@ export default function AdminClaimDetailPage() {
             </div>
             {evidenceUrl && (
               <div style={{ marginTop: '0.85rem' }}>
-                <img
-                  src={evidenceUrl}
-                  alt="Customer claim evidence"
-                  style={{ maxWidth: '100%', maxHeight: 340, borderRadius: 8, border: '1px solid var(--border)' }}
-                />
+                {!claim.evidenceReference?.toLowerCase().endsWith('.pdf') && (
+                  <img
+                    src={evidenceUrl}
+                    alt="Customer claim evidence"
+                    style={{ maxWidth: '100%', maxHeight: 340, borderRadius: 8, border: '1px solid var(--border)' }}
+                  />
+                )}
                 <div style={{ marginTop: '0.45rem' }}>
-                  <a href={evidenceUrl} download={claim.evidenceReference || 'evidence'} className="btn btn-secondary btn-sm">
+                  <a href={evidenceUrl} target="_blank" rel="noreferrer" download={claim.evidenceReference || 'evidence'} className="btn btn-secondary btn-sm">
                     Download Evidence
                   </a>
                 </div>

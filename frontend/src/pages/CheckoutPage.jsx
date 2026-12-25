@@ -147,7 +147,8 @@ export default function CheckoutPage() {
                   <span>{quote?.planName || 'Add Optional Return & Shipping Protection'}</span>
                 </label>
                 <p style={{ margin: '0.4rem 0 0.65rem', fontSize: '0.9rem', color: 'var(--text-muted)' }}>
-                  Optional coverage for <strong>Lost</strong>, <strong>Stolen</strong>, or <strong>Damaged</strong> deliveries
+                  Optional coverage for <strong>Lost</strong>, <strong>Stolen</strong>, <strong>Damaged</strong> deliveries,
+                  and <strong>Return Shipping</strong>
                   {quote?.claimWindowDays ? ` within ${quote.claimWindowDays} days of order placement` : ''}.
                   You can decline protection and continue with your order at no extra charge.
                 </p>
@@ -156,7 +157,7 @@ export default function CheckoutPage() {
                     ? 'Calculating quote...'
                     : protectionSelected
                       ? `Added protection fee: ${formatCurrency(displayedFee)}`
-                      : 'Protection declined ($0.00)'}
+                      : 'Protection declined (₹0.00)'}
                 </div>
               </div>
             </div>

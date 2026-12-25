@@ -292,7 +292,7 @@ export default function AdminProductsPage() {
               </div>
 
               <div className="form-group">
-                <label htmlFor="prod-price" className="form-label">Price (USD) *</label>
+                <label htmlFor="prod-price" className="form-label">Price (₹) *</label>
                 <input
                   id="prod-price"
                   type="number"

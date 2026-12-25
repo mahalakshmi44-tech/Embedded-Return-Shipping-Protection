@@ -118,11 +118,23 @@ export default function ClaimDetailPage() {
 
         {evidenceUrl && (
           <div style={{ marginTop: '0.85rem' }}>
-            <img
-              src={evidenceUrl}
-              alt="Submitted claim evidence"
-              style={{ maxWidth: '100%', maxHeight: 340, borderRadius: 8, border: '1px solid var(--border)' }}
-            />
+            {claim.evidenceReference?.toLowerCase().endsWith('.pdf') ? (
+              <a
+                href={evidenceUrl}
+                target="_blank"
+                rel="noreferrer"
+                download={claim.evidenceReference}
+                className="btn btn-secondary btn-sm"
+              >
+                Open / Download PDF Evidence
+              </a>
+            ) : (
+              <img
+                src={evidenceUrl}
+                alt="Submitted claim evidence"
+                style={{ maxWidth: '100%', maxHeight: 340, borderRadius: 8, border: '1px solid var(--border)' }}
+              />
+            )}
           </div>
         )}
       </div>

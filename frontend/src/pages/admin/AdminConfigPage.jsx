@@ -136,7 +136,7 @@ export default function AdminConfigPage() {
                 />
               </div>
               <div className="form-group">
-                <label htmlFor="cfg-fixed" className="form-label">Fixed Fee (USD)</label>
+                <label htmlFor="cfg-fixed" className="form-label">Fixed Fee (₹)</label>
                 <input
                   id="cfg-fixed"
                   type="number"
@@ -152,7 +152,7 @@ export default function AdminConfigPage() {
 
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', gap: '0.85rem' }}>
               <div className="form-group">
-                <label htmlFor="cfg-thresh" className="form-label">Tier Threshold (USD)</label>
+                <label htmlFor="cfg-thresh" className="form-label">Tier Threshold (₹)</label>
                 <input
                   id="cfg-thresh"
                   type="number"
@@ -165,7 +165,7 @@ export default function AdminConfigPage() {
                 />
               </div>
               <div className="form-group">
-                <label htmlFor="cfg-tlow" className="form-label">Low Tier Fee (USD)</label>
+                <label htmlFor="cfg-tlow" className="form-label">Low Tier Fee (₹)</label>
                 <input
                   id="cfg-tlow"
                   type="number"
@@ -178,7 +178,7 @@ export default function AdminConfigPage() {
                 />
               </div>
               <div className="form-group">
-                <label htmlFor="cfg-thigh" className="form-label">High Tier Fee (USD)</label>
+                <label htmlFor="cfg-thigh" className="form-label">High Tier Fee (₹)</label>
                 <input
                   id="cfg-thigh"
                   type="number"

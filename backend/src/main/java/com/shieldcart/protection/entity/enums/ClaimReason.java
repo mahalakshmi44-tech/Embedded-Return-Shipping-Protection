@@ -1,10 +1,11 @@
 package com.shieldcart.protection.entity.enums;
 
 /**
- * Supported delivery claim reasons in initial scope (PRD Appendix A).
+ * Supported delivery & return claim reasons (PRD Appendix A + Return Shipping extension).
  */
 public enum ClaimReason {
     LOST,
     STOLEN,
-    DAMAGED
+    DAMAGED,
+    RETURN_SHIPPING
 }

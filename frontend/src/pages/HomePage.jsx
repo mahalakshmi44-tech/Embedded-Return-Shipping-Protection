@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ShieldCheck, ArrowRight, CheckCircle2, Eye, PackageCheck, FileCheck2 } from 'lucide-react';
+import { ShieldCheck, ArrowRight, CheckCircle2, Eye, PackageCheck, RotateCcw } from 'lucide-react';
 import { productService } from '../services/productService';
 import ProductCard from '../components/ProductCard';
 import { LoadingState, ErrorState } from '../components/StateViews';
@@ -25,59 +25,59 @@ export default function HomePage() {
           <ShieldCheck size={16} />
           <span>Embedded Return &amp; Shipping Protection</span>
         </div>
-        <h1>Shop with Transparent, Optional Shipping Protection</h1>
+        <h1>Transparent, Optional Return &amp; Shipping Protection at Checkout</h1>
         <p>
-          Protect your shipments against loss, theft, or transit damage with clear checkout pricing.
-          Add protection only when you want it, and track every order and claim from one place.
+          Offer optional coverage for lost, stolen, damaged shipments and return shipping with clear checkout pricing.
+          Customers opt in explicitly, and claims are tracked from submission through review.
         </p>
         <div className="hero-actions">
           <Link to="/products" className="btn btn-accent">
-            <span>Shop Products</span>
+            <span>Browse Storefront</span>
             <ArrowRight size={17} />
           </Link>
-          <Link to="/register" className="btn btn-secondary">
-            Create Customer Account
+          <Link to="/embed" className="btn btn-secondary">
+            <span>Merchant Embed Guide</span>
           </Link>
         </div>
       </section>
 
       <section style={{ marginBottom: '2.5rem' }}>
-        <h2 style={{ marginBottom: '1rem', fontSize: '1.3rem' }}>Why ShieldCart Protection?</h2>
+        <h2 style={{ marginBottom: '1rem', fontSize: '1.3rem' }}>Platform Capabilities</h2>
         <div className="grid-4">
           <div className="card card-body">
             <span className="status-badge status-done">
-              <CheckCircle2 size={14} /> Customer First
+              <CheckCircle2 size={14} /> Explicit Opt-In
             </span>
             <h3 style={{ margin: '0.65rem 0 0.35rem', fontSize: '1rem' }}>Optional by Design</h3>
             <p style={{ margin: 0, fontSize: '0.88rem', color: 'var(--text-muted)' }}>
-              Protection is never silently added to your cart—you explicitly opt in or out at checkout.
+              Protection is never pre-selected in the cart—shoppers explicitly choose coverage at checkout.
             </p>
           </div>
           <div className="card card-body">
             <span className="status-badge status-done">
-              <Eye size={14} /> Clear Breakdown
+              <Eye size={14} /> Itemized Fee
             </span>
             <h3 style={{ margin: '0.65rem 0 0.35rem', fontSize: '1rem' }}>Transparent Pricing</h3>
             <p style={{ margin: 0, fontSize: '0.88rem', color: 'var(--text-muted)' }}>
-              The protection fee is calculated clearly and shown separately from your product subtotal.
+              Server-calculated protection fees are displayed separately from the product subtotal and total.
             </p>
           </div>
           <div className="card card-body">
             <span className="status-badge status-done">
-              <PackageCheck size={14} /> Peace of Mind
+              <PackageCheck size={14} /> Shipping Issues
             </span>
-            <h3 style={{ margin: '0.65rem 0 0.35rem', fontSize: '1rem' }}>Issue Coverage</h3>
+            <h3 style={{ margin: '0.65rem 0 0.35rem', fontSize: '1rem' }}>Lost, Stolen &amp; Damaged</h3>
             <p style={{ margin: 0, fontSize: '0.88rem', color: 'var(--text-muted)' }}>
-              Eligible protected orders support reporting lost, stolen, or damaged deliveries with evidence.
+              Report delivery issues with structured details plus tracking screenshots, photos, or PDF reports.
             </p>
           </div>
           <div className="card card-body">
             <span className="status-badge status-done">
-              <FileCheck2 size={14} /> Full Visibility
+              <RotateCcw size={14} /> Return Coverage
             </span>
-            <h3 style={{ margin: '0.65rem 0 0.35rem', fontSize: '1rem' }}>End-to-End Tracking</h3>
+            <h3 style={{ margin: '0.65rem 0 0.35rem', fontSize: '1rem' }}>Return Shipping Claims</h3>
             <p style={{ margin: 0, fontSize: '0.88rem', color: 'var(--text-muted)' }}>
-              Track order protection status, claim review updates, and resolution remarks anytime.
+              Protected orders support return-shipping claims alongside status history and reviewer remarks.
             </p>
           </div>
         </div>
